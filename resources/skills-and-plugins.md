@@ -3,7 +3,7 @@
 Good sources of inspiration, and some worth reusing directly. This changes fast;
 everything here is current only as of the date it was checked.
 
-For JPro's own skills and plugins, see [internal repos](further-reading.md#internal).
+For JPro's own skills and plugins, see [JPro's repos](further-reading.md#jpro).
 
 **General rule: never install several full workflow packs on top of each other.**
 You end up with a bloated context and confused agents. Pick one, or borrow parts.
