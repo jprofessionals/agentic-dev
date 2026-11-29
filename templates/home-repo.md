@@ -239,7 +239,7 @@ Then, without changing anything, explain:
 gets in the way. The next step is an agent per project, with the agents coordinating among themselves:
 through [agent mail](https://github.com/jprofessionals/agent-mail), shared calls, a protocol of your own,
 or a tool such as [Buzz](https://buzz.xyz/). [agent-dashboard](https://github.com/jprofessionals/agent-dashboard)
-lets you follow long-running agents and answer them in one place. The two JPro repos are only visible inside JPro for now.
+lets you follow long-running agents and answer them in one place.
 
 Undecided: which of these to recommend, and at how many projects the switch pays off.
 If you run one in a real project, add what you saw in a PR.

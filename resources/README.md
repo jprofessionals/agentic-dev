@@ -12,4 +12,4 @@ each page says when it was last checked. Update the date when you check it.
 | [Memory](memory.md) | How agents remember across sessions and projects. |
 | [AI software factory](software-factory.md) | Inspiration for running agents as a pipeline. |
 | [Other agents and tools](agents-and-tools.md) | Coding agents and front-ends beyond the four in the tool map. |
-| [Further reading](further-reading.md) | Internal projects and external articles worth your time. |
+| [Further reading](further-reading.md) | JPro's own repos and external articles worth your time. |

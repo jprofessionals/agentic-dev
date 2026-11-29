@@ -2,16 +2,16 @@
 
 Things worth reading or reusing. Add to this list in a PR with one line on why it is useful.
 
-## Internal
-
-Only visible inside JPro for now.
+## JPro
 
 | Repo | What it is |
 | --- | --- |
-| [agent-toolbox](https://github.com/jprofessionals/agent-toolbox) | Incubator: new skills, hooks and plugins for Claude Code and Codex, each with evals. Install per plugin from its marketplace. |
-| [shared-skills](https://github.com/jprofessionals/shared-skills) | Skills and plugins that graduated from the toolbox, for company-wide use. |
+| agent-toolbox | Incubator: new skills, hooks and plugins for Claude Code and Codex, each with evals. Internal, not public. |
+| [shared-skills](https://github.com/jprofessionals/shared-skills) | Skills and plugins that graduated from the toolbox. |
+| [agent-mail](https://github.com/jprofessionals/agent-mail) | Durable mail between agent roles and projects. |
+| [agent-dashboard](https://github.com/jprofessionals/agent-dashboard) | Live dashboards for following long-running agents and answering them. |
 
-Add internal projects that show a pattern worth copying, with one line on what to look at.
+Add JPro projects that show a pattern worth copying, with one line on what to look at.
 
 ## External
 
@@ -22,4 +22,4 @@ Add internal projects that show a pattern worth copying, with one line on what t
 
 How Claude Code loads `CLAUDE.md` is covered in [memory](memory.md).
 
-Checked: 2026-11-20
+Checked: 2026-11-28

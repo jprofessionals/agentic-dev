@@ -65,9 +65,8 @@ Useful, but not rules. See [resources](resources/README.md) for the tool map, sk
 fewer input tokens, memory, AI software factories, other agents and tools, and further reading.
 
 This repo says *how we work*. JPro's *tools* (skills, plugins, hooks) live elsewhere:
-[agent-toolbox](https://github.com/jprofessionals/agent-toolbox) is where new ones are tried out with evals,
+agent-toolbox, an internal repo, is where new ones are tried out with evals,
 and [shared-skills](https://github.com/jprofessionals/shared-skills) holds the ones that have proven themselves.
-Both are only visible inside JPro for now.
 
 ## Using this repo with an agent
 
