@@ -78,10 +78,10 @@ exec claude --add-dir "$home_repo" \
 $home_rules" "$@"
 ```
 
-Copy `.config/home-repo.example.toml` to `.config/home-repo.toml` and fill in the project names and paths.
-Run this from the home repo with Python 3.11 or later. It creates `./.agent-claude` in each registered
-checkout and adds `agent-project-<name>` and `agent-home` to `~/.local/bin`. Each project's local Git
-exclude file keeps its launcher out of commits.
+Copy `.config/home-repo.example.toml` to `.config/home-repo.toml` and fill in the home name, project names
+and paths. Run this from the home repo with Python 3.11 or later. It creates `./.agent-claude` in each
+registered checkout and adds `agent-<home>-<project>` and `agent-<home>` to `~/.local/bin`, where `<home>`
+is `[home] name`. Each project's local Git exclude file keeps its launcher out of commits.
 
 ```sh
 python3 - <<'PY'
@@ -93,9 +93,18 @@ import tomllib
 
 home_repo = Path.cwd()
 with (home_repo / ".config/home-repo.toml").open("rb") as config:
-    projects = tomllib.load(config).get("projects", [])
+    settings = tomllib.load(config)
+home_name = settings.get("home", {}).get("name")
+if not home_name:
+    raise SystemExit("Set [home] name in .config/home-repo.toml")
+projects = settings.get("projects", [])
 shortcut_dir = Path.home() / ".local/bin"
 shortcut_dir.mkdir(parents=True, exist_ok=True)
+
+
+def check_name(name):
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", name):
+        raise SystemExit(f"Use a name with letters, digits, hyphens or underscores: {name}")
 
 
 def install(path, commands):
@@ -109,12 +118,12 @@ def install(path, commands):
     path.chmod(0o755)
 
 
+check_name(home_name)
 quote = shlex.quote
 project_launcher = quote(str(home_repo / "bin/claude-project"))
 for entry in projects:
     name = entry["name"]
-    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", name):
-        raise SystemExit(f"Use a shortcut name with letters, digits, hyphens or underscores: {name}")
+    check_name(name)
     project = (home_repo / Path(entry["path"]).expanduser()).resolve()
     if not (project / ".git").exists():
         raise SystemExit(f"Expected a Git checkout root: {project}")
@@ -129,18 +138,18 @@ for entry in projects:
             file.write("\n/.agent-claude\n")
 
     launcher = project / ".agent-claude"
-    shortcut = shortcut_dir / f"agent-project-{name}"
+    shortcut = shortcut_dir / f"agent-{home_name}-{name}"
     install(launcher, f'cd {quote(str(project))}\nexec sh {project_launcher} "$@"')
     install(shortcut, f'exec {quote(str(launcher))} "$@"')
 
-install(shortcut_dir / "agent-home", f'cd {quote(str(home_repo))}\nexec claude "$@"')
+install(shortcut_dir / f"agent-{home_name}", f'cd {quote(str(home_repo))}\nexec claude "$@"')
 PY
 ```
 
-Add `export PATH="$HOME/.local/bin:$PATH"` to your shell startup file if needed. With a project named
-`my-project`, run `agent-project-my-project` from anywhere or `./.agent-claude` inside its checkout.
-Run `agent-home` for shared or cross-project work. Rerun setup after adding a project. If a checkout
-moves, remove its generated launcher and shortcut before rerunning setup.
+Add `export PATH="$HOME/.local/bin:$PATH"` to your shell startup file if needed. With the home name
+`work` and a project named `my-project`, run `agent-work-my-project` from anywhere or `./.agent-claude`
+inside its checkout. Run `agent-work` for shared or cross-project work. Rerun setup after adding a project.
+If a checkout moves, remove its generated launcher and shortcut before rerunning setup.
 
 **Tool-specific (Codex).** Start in the project and ask the agent to read the home repo's `AGENTS.md`.
 Use a user-level skills directory for skills shared across projects. The CLI describes `--add-dir` as
@@ -151,7 +160,11 @@ adding writable directories. See the [tool map](../resources/tool-map.md) for sk
 Start with one home repo for work. If you also use agents privately, make a second home repo from the same skeleton.
 Never use one home repo for both. Keep the two on separate accounts and separate remotes.
 
-Put preferences that apply to both at user level, so neither home repo has to repeat them.
+When work splits into areas that share little, such as internal tools, one customer and agent tooling, you can
+make one home repo per area. Give each its own `[home] name`, so their shortcuts differ. List each project in
+one home repo only: setup refuses to replace a checkout's `.agent-claude` that another home repo wrote.
+
+Put preferences that apply to all your home repos at user level, so none of them has to repeat them.
 Tool-specific (Claude Code): `~/.claude/CLAUDE.md`. Other tools: [tool map](../resources/tool-map.md).
 
 ## Files
@@ -199,6 +212,9 @@ Guidelines: https://github.com/jprofessionals/agentic-dev (applied <date>)
 `.config/home-repo.example.toml`:
 
 ```toml
+[home]
+name = "<short name, unique among your home repos, used in shortcut names>"
+
 [me]
 role = "<role, and the kind of work I do>"
 preferences = [
